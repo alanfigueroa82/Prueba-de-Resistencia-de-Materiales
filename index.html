@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluación Resistencia de Materiales</title>
+<meta name="claude:search" content="Actividad interactiva de fundamentos teóricos de Resistencia de Materiales, sin cálculos, para alumnos de ingeniería. El alumno escribe su nombre y matrícula, identifica los puntos clave de la curva esfuerzo-deformación tocando la gráfica, relaciona fórmulas y símbolos de torsión con su significado y contesta preguntas conceptuales de esfuerzo, temperatura, hiperestática, torsión y potencia en ejes. Al final recibe su calificación con un código de comprobación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro y de aula, como una hoja de examen bien formada.
+   IDEA: la hoja de reporte de un ensayo de tracción en laboratorio.
+   PICTURE: la curva esfuerzo-deformación del acero, con sus zonas nombradas.
+   COLOUR and TYPE: blanco, tinta casi negra, azul acero dominante, naranja de fluencia como acento; Archivo.
+   LAYOUT: una columna tranquila; encabezado con curva, ficha del alumno, preguntas, resultado. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151a);--ink:light-dark(#16181d,#e8ebf0);--mut:light-dark(#555b66,#a3abb8);--pan:light-dark(#eef2f7,#1b2028);--line:light-dark(#cfd6e0,#2f3743);--acc:light-dark(#1757b8,#79abff);--org:light-dark(#d9561a,#ff8a4c);--ok:light-dark(#1d7f46,#5fd394);--bad:light-dark(#bf2f28,#ff7d73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}h2{font-size:24px;font-weight:800}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 22px;border-radius:8px;border:2px solid var(--acc);background:var(--acc);color:var(--bg);font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--acc)}.btn:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--pan);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:clamp(28px,4vw,52px)}
+.top p{color:var(--mut);margin:.3em 0}
+.temas{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.temas li{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.curva{width:100%;height:auto;display:block}
+.curva text{font:13px Archivo,sans-serif;fill:var(--ink)}
+@media(max-width:640px){.top .wrap{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>Comprueba lo aprendido en Resistencia de Materiales</h1>
+    <p>17 reactivos de fundamentos teóricos, sin cálculos; tres de ellos son interactivos. Cada alumno recibe datos distintos, calculados a partir de su nombre y matrícula. La actividad vale <b>hasta 3 puntos extra</b> en la calificación final.</p>
+    <ul class="temas"><li>Diagrama esfuerzo-deformación</li><li>Esfuerzo y deformación</li><li>Deformación por temperatura</li><li>Hiperestática</li><li>Torsión</li><li>Potencia en ejes</li></ul>
+  </div>
+  <svg class="curva" viewBox="0 0 420 270" role="img" aria-label="Curva esfuerzo-deformación de un acero con zona elástica, fluencia, esfuerzo último y fractura">
+    <path d="M40 30V230H400" fill="none" stroke="var(--mut)" stroke-width="1.5"/>
+    <text x="22" y="34">σ</text><text x="396" y="250">ε</text>
+    <path d="M40 230L96 96 L102 104 L108 98 L114 104 L150 100 C200 52 250 40 300 44 C340 48 362 66 378 92" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 230L96 96" stroke="var(--org)" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</div></header>
+
+<style>
+main{padding-block:32px 48px}
+.ficha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 18px}
+.ficha label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input[type=text]{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.nota{font-size:14px;color:var(--mut)}
+.err{color:var(--bad);font-size:14px;min-height:1.4em}
+@media(max-width:600px){.ficha{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+<section id="inicio">
+  <h2>Tus datos</h2>
+  <p class="nota">Escribe tu nombre completo y matrícula tal como aparecen en la lista. Con esos datos se generan tus problemas, así que no los cambies después.</p>
+  <form id="fIni" novalidate>
+    <div class="ficha">
+      <label>Nombre completo<input type="text" id="nom" autocomplete="name" required></label>
+      <label>Matrícula<input type="text" id="mat" autocomplete="off" required></label>
+      <label>Grupo<input type="text" id="gru" autocomplete="off"></label>
+    </div>
+    <div class="err" id="eIni"></div>
+    <button class="btn" type="submit">Comenzar la actividad</button>
+  </form>
+  <p class="nota">Instrucciones: no necesitas calculadora; todo es teoría. En los reactivos de relacionar (la curva esfuerzo-deformación, las fórmulas y los símbolos de torsión) cada elemento bien asignado vale medio acierto, 3 por reactivo; los demás valen 1 acierto cada uno, 23 en total. Al entregar ya no podrás cambiar tus respuestas.</p>
+</section>
+
+<style>
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;align-items:center;gap:14px}
+.prog{flex:1;height:10px;background:var(--pan);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.q{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.q header{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.q .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.q .tema{font-size:13px;color:var(--mut);font-weight:600}
+.q p{margin:.4em 0 .8em}
+.ans{display:flex;align-items:center;gap:10px;max-width:320px}.ans .u{white-space:nowrap;font-weight:600}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.q.bien{border-color:var(--ok);border-width:2px}.q.mal{border-color:var(--bad);border-width:2px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--pan);font-size:15px}
+.fb b.t{display:block;margin-bottom:4px}.bien .fb b.t{color:var(--ok)}.mal .fb b.t{color:var(--bad)}
+.fin{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.cv{display:grid;gap:12px}
+.cvs{width:100%;height:auto;display:block;background:var(--pan);border-radius:10px;touch-action:manipulation}
+.cvs text{font:600 16px Archivo,sans-serif;fill:var(--ink)}
+.cvl{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pt{cursor:pointer;outline:none}.pt .dot{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}.pt text{pointer-events:none}
+.pt.set .dot{fill:var(--acc);stroke:var(--acc)}.pt.set text{fill:var(--bg)}
+.pt.on .dot,.pt:focus-visible .dot{stroke:var(--org);stroke-width:5}
+.pt.ok .dot{fill:var(--ok);stroke:var(--ok)}.pt.no .dot{fill:var(--bad);stroke:var(--bad)}.pt.ok text,.pt.no text{fill:#fff}
+.cvh{font-size:14px;color:var(--org);font-weight:600;min-height:1.4em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+.chip.on{border-color:var(--org);box-shadow:0 0 0 2px var(--org)}.chip.used{opacity:.45}.chip:disabled{cursor:default}
+.asig{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:15px}
+.asig li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;padding:2px 8px;border-radius:6px}.asig li.on{background:var(--pan)}
+.del{border:0;background:none;color:var(--acc);cursor:pointer;font-size:14px;min-height:36px;text-decoration:underline}
+.mk-si{color:var(--ok)}.mk-no{color:var(--bad)}
+.md{width:220px;max-width:100%;height:auto;display:block}.md .ax{stroke:var(--mut);stroke-width:1.5}.md .mp{fill:color-mix(in srgb,var(--acc) 22%,transparent);stroke:var(--acc);stroke-width:2.5}
+.viga{width:100%;max-width:320px;height:auto;display:block;margin:0 0 10px}.viga *{stroke:var(--ink);stroke-width:2;fill:none}.viga .bm{fill:var(--mut);stroke:none}
+.tg{cursor:pointer;outline:none}.tg:focus-visible{box-shadow:0 0 0 3px var(--org)}
+.asig.fil{grid-template-columns:1fr}.asig.fil li{border:1.5px solid var(--line);border-radius:8px;min-height:48px;padding:6px 12px}.asig.fil li.on{border-color:var(--org)}.asig.fil li.set{border-color:var(--acc)}
+.ex{display:inline-block;min-width:8.5em;font-family:"Cambria Math","Times New Roman",serif;font-size:17px}
+@media(max-width:600px){.asig{grid-template-columns:1fr}}
+</style>
+<section id="prueba" hidden>
+  <div class="barra"><span id="cuenta" class="nota">0 de 17 respondidas</span><div class="prog"><i id="pbar"></i></div></div>
+  <p class="nota" id="quien"></p>
+  <div id="qs"></div>
+  <div class="fin"><button class="btn" id="bEnt" type="button">Entregar respuestas</button><span class="nota">Revisa tus respuestas antes de entregar.</span></div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.caja{background:var(--bg);border-radius:12px;padding:22px;max-width:440px;width:100%;border:1px solid var(--line)}
+.caja .fin{margin-top:16px}
+</style>
+<div class="modal" id="modal" hidden><div class="caja" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <h2 id="mT">¿Entregar la actividad?</h2><p id="mTx"></p>
+  <div class="fin"><button class="btn" id="mSi" type="button">Sí, entregar</button><button class="btn sec" id="mNo" type="button">Seguir revisando</button></div>
+</div></div>
+
+<style>
+.res{border:2px solid var(--acc);border-radius:14px;padding:22px;background:var(--pan);margin-top:8px}
+.big{font-size:clamp(40px,8vw,64px);font-weight:800;line-height:1;color:var(--acc)}
+.res dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:16px 0}.res dt{color:var(--mut)}.res dd{margin:0;font-weight:600}
+.cod{font-size:22px;letter-spacing:.04em;font-weight:800;color:var(--org)}
+</style>
+<section id="resultado" hidden>
+  <h2>Resultado</h2>
+  <div class="res">
+    <div class="big" id="rPts"></div>
+    <div id="rAc" style="margin-top:6px;font-weight:600"></div>
+    <dl id="rDat"></dl>
+    <p>Toma una captura de pantalla de este recuadro y envíala a tu docente, o copia el resumen.</p>
+    <div class="fin"><button class="btn" id="bCop" type="button">Copiar resumen</button><span class="nota" id="cOk"></span></div>
+  </div>
+  <p class="nota">Abajo puedes revisar la solución de cada pregunta.</p>
+</section>
+
+<style>
+details.doc{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+details.doc summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<details class="doc"><summary>Para el docente: verificar un código</summary>
+  <p class="nota">Escribe los datos tal como los capturó el alumno y el número de aciertos que reporta. Si el código calculado coincide con el de su captura, el resultado es auténtico (mayúsculas, acentos y espacios extra no importan).</p>
+  <div class="ficha"><label>Nombre<input type="text" id="vNom"></label><label>Matrícula<input type="text" id="vMat"></label><label>Aciertos (0 a 23; puede llevar .5)<input type="text" id="vAc" inputmode="numeric"></label></div>
+  <button class="btn sec" id="bVer" type="button">Calcular código</button>
+  <p id="vRes" class="cod" aria-live="polite"></p>
+</details>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const h32=str=>{let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mk=seed=>{let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+let R=Math.random;
+const choice=a=>a[Math.floor(R()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=(x,d=2)=>x.toLocaleString('es-MX',{maximumFractionDigits:d,minimumFractionDigits:0});
+const SALT='RM-UAN-2026-T';
+const TOT=23;
+const codigo=(n,m,u)=>{const h=(h32(SALT+'|'+norm(n)+'|'+norm(m)+'|'+u)%2176782336).toString(36).toUpperCase().padStart(6,'0');return'RM-'+h.slice(0,3)+'-'+h.slice(3)};
+const CP=[[110,160],[130,120],[150,92],[250,106],[400,48],[520,110]];
+const CPATH='M50 300L110 160Q122 134 130 120Q140 102 150 92L160 108L175 102L190 108L205 103L220 108L250 106C300 70 350 48 400 48C450 48 490 76 520 110';
+const mc=(tema,txt,pairs,sol,mezclar=true)=>{const o=mezclar?shuffle(pairs):pairs;return{tema,tipo:'mc',txt,opts:o.map(x=>x[0]),ok:o.findIndex(x=>x[1]),sol}};
+
+const GEN=[
+()=>({tema:'Diagrama esfuerzo-deformación',tipo:'asig',w:3,curva:true,
+ labels:['Límite de proporcionalidad','Límite elástico','Punto de fluencia','Inicio del endurecimiento por deformación','Esfuerzo último (resistencia máxima)','Punto de fractura'],orden:shuffle([0,1,2,3,4,5]),
+ txt:'La gráfica muestra el diagrama esfuerzo-deformación de un acero dúctil (sin escala). Identifica cada punto numerado: <b>toca un punto de la gráfica y luego el nombre que le corresponde</b>, o al revés. Para corregir, vuelve a asignar o pulsa «Quitar». Cada punto correcto vale medio acierto.',
+ sol:'<br><b>1. Límite de proporcionalidad:</b> termina el tramo recto; hasta aquí se cumple la ley de Hooke (σ = Eε).<br><b>2. Límite elástico:</b> mayor esfuerzo que se puede aplicar sin que quede deformación permanente al descargar.<br><b>3. Punto de fluencia:</b> el material se deforma mucho sin que aumente el esfuerzo (meseta de fluencia).<br><b>4. Inicio del endurecimiento por deformación:</b> el material vuelve a soportar más carga al reacomodarse su estructura cristalina.<br><b>5. Esfuerzo último:</b> máximo de la curva; a partir de ahí comienza la estricción (el área se reduce en una zona).<br><b>6. Punto de fractura:</b> ruptura de la probeta.'}),
+()=>mc('Esfuerzo y deformación','Una barra sometida a tensión se alarga y su sección transversal se reduce. ¿Qué representa el <b>coeficiente de Poisson</b>?',
+ [['El cociente, con signo negativo, entre la deformación lateral y la deformación axial',1],['El cociente entre el esfuerzo normal y la deformación unitaria en la zona elástica',0],['El cociente entre el esfuerzo cortante y la deformación angular',0],['El esfuerzo a partir del cual el material comienza a fluir',0]],
+ 'ν = −ε<sub>lateral</sub> / ε<sub>axial</sub>. En metales vale entre 0.25 y 0.35. El cociente σ/ε es el módulo de elasticidad E y τ/γ es el módulo de rigidez G.'),
+()=>mc('Esfuerzo cortante','Un perno trabaja en <b>cortante doble</b>. Comparado con el mismo perno en cortante simple y con la misma carga, su esfuerzo cortante promedio es:',
+ [['La mitad',1],['El doble',0],['Igual',0],['La cuarta parte',0]],
+ 'En cortante doble la carga la resisten dos secciones transversales del perno, así que τ = P/(2A): la mitad que en cortante simple.'),
+()=>({tema:'Fórmulas fundamentales',tipo:'asig',w:3,
+ filas:['σ = P / A','δ = PL / (AE)','δ = α·ΔT·L','τ = Tρ / J','φ = TL / (GJ)','P = T·ω'],ordenF:shuffle([0,1,2,3,4,5]),
+ labels:['Esfuerzo normal por carga axial','Deformación axial de una barra','Deformación por cambio de temperatura','Esfuerzo cortante por torsión','Ángulo de giro de un eje','Potencia transmitida por un eje'],orden:shuffle([0,1,2,3,4,5]),
+ txt:'Relaciona cada expresión con lo que describe: <b>toca una expresión y luego su nombre</b>, o al revés. No hay que calcular nada. Cada relación correcta vale medio acierto.',
+ sol:'<br>σ = P/A: esfuerzo normal por carga axial. δ = PL/(AE): deformación axial. δ = αΔTL: deformación térmica. τ = Tρ/J: cortante por torsión a una distancia ρ del centro. φ = TL/(GJ): ángulo de giro de un eje. P = Tω: potencia de un eje que gira a ω rad/s.'}),
+()=>mc('Deformación por temperatura','Una barra que <b>puede dilatarse libremente</b> se calienta de manera uniforme. ¿Qué ocurre?',
+ [['Se alarga, pero no se generan esfuerzos',1],['Se alarga y aparecen esfuerzos de tensión',0],['Se generan esfuerzos de compresión aunque no esté restringida',0],['No cambia su longitud si el material es acero',0]],
+ 'Si nada se opone a la dilatación, la barra cambia de longitud (δ = αΔTL) sin esfuerzo. Los esfuerzos térmicos aparecen solo cuando la deformación está restringida.'),
+()=>mc('Temperatura e hiperestática','Una barra está fija entre dos muros rígidos y se calienta. Si se usa una barra del <b>doble de longitud</b> (mismo material, misma sección y mismo ΔT), el esfuerzo térmico:',
+ [['No cambia',1],['Se duplica',0],['Se reduce a la mitad',0],['Se cuadruplica',0]],
+ 'La deformación térmica que se impide se compensa con la mecánica: αΔTL = σL/E. La longitud se cancela y queda σ = EαΔT.'),
+()=>{const cs=[['simplemente apoyada (una articulación y un rodillo)',0,'2 + 1 = 3 reacciones − 3 ecuaciones = 0: es isostática.'],['empotrada en un extremo y apoyada sobre un rodillo en el otro',1,'3 + 1 = 4 reacciones − 3 ecuaciones = 1.'],['empotrada en ambos extremos (considera las tres reacciones de cada empotramiento)',3,'3 + 3 = 6 reacciones − 3 ecuaciones = 3.'],['continua de dos claros, sobre una articulación y dos rodillos',1,'2 + 1 + 1 = 4 reacciones − 3 ecuaciones = 1.']],c=choice(cs);
+ return mc('Hiperestática',`¿Cuál es el grado de hiperestaticidad (indeterminación estática) de una viga plana <b>${c[0]}</b>?`,[['0 (isostática)',c[1]===0],['1',c[1]===1],['2',c[1]===2],['3',c[1]===3]],`Grado = reacciones desconocidas − ecuaciones de equilibrio de la estática. ${c[2]}`,false)},
+()=>mc('Hiperestática','Para resolver un elemento <b>estáticamente indeterminado</b>, además de las ecuaciones de equilibrio se necesitan:',
+ [['Ecuaciones de compatibilidad de deformaciones, junto con las relaciones fuerza-deformación',1],['Más diagramas de cuerpo libre del mismo elemento',0],['Suponer que una de las reacciones vale cero',0],['Aumentar el factor de seguridad',0]],
+ 'Los diagramas de cuerpo libre adicionales no aportan ecuaciones independientes. Las ecuaciones que faltan salen de cómo deben deformarse las piezas (compatibilidad) y de la ley de Hooke.'),
+()=>mc('Torsión','En un eje circular macizo sometido a torsión, el esfuerzo cortante en la sección transversal:',
+ [['Es cero en el centro y crece linealmente hasta un máximo en la superficie',1],['Es uniforme en toda la sección',0],['Es máximo en el centro y cero en la superficie',0],['Solo actúa en la dirección del eje longitudinal',0]],
+ 'τ = Tρ/J: el esfuerzo es proporcional a la distancia ρ desde el centro. Es máximo en la superficie (ρ = c).'),
+()=>mc('Potencia en ejes','Un motor entrega <b>la misma potencia</b>, pero se aumenta la velocidad de giro del eje. ¿Qué pasa con el par de torsión que transmite?',
+ [['Disminuye, porque P = T·ω',1],['Aumenta en la misma proporción',0],['No cambia',0],['Depende solo del diámetro del eje',0]],
+ 'Con P constante, T = P/ω. A mayor velocidad, menor par; por eso los ejes de alta velocidad pueden ser más delgados y los reductores aumentan el par al bajar la velocidad.'),
+()=>mc('Torsión','¿Por qué un eje <b>hueco</b> puede resistir mejor la torsión que uno macizo con la misma cantidad de material?',
+ [['Porque el material cerca del centro trabaja a poco esfuerzo; al alejarlo del centro aumenta el momento polar de inercia J',1],['Porque el aire del interior aumenta la rigidez del eje',0],['Porque en un tubo el esfuerzo cortante es igual en toda la pared, sin importar su espesor',0],['Porque un eje hueco no tiene esfuerzo cortante en su superficie',0]],
+ 'J crece con la cuarta potencia del radio. Al llevar el material hacia afuera se aprovecha mejor, porque el núcleo de un eje macizo casi no trabaja.'),
+()=>mc('Torsión','¿Qué hipótesis se usa al deducir las fórmulas de torsión para ejes de <b>sección circular</b>?',
+ [['Las secciones transversales planas permanecen planas y sus radios permanecen rectos al girar',1],['El esfuerzo cortante es igual en todos los puntos de la sección',0],['El material puede trabajar más allá del límite de proporcionalidad',0],['La sección transversal se alabea, como en una barra rectangular',0]],
+ 'En ejes circulares cada sección gira como un disco rígido, sin alabearse, y el material trabaja en la zona elástica. Por eso las fórmulas τ = Tρ/J y φ = TL/(GJ) no sirven para secciones no circulares, que sí se alabean.'),
+()=>({tema:'Torsión',tipo:'asig',w:3,
+ filas:['T','ρ','J','G','L','φ'],ordenF:shuffle([0,1,2,3,4,5]),
+ labels:['Par de torsión aplicado','Distancia radial desde el centro del eje','Momento polar de inercia de la sección','Módulo de rigidez (cortante) del material','Longitud del eje','Ángulo de giro'],orden:shuffle([0,1,2,3,4,5]),
+ txt:'En las fórmulas de torsión <b>τ = Tρ / J</b> y <b>φ = TL / (GJ)</b>, relaciona cada símbolo con su significado: toca un símbolo y luego su nombre, o al revés. Cada relación correcta vale medio acierto.',
+ sol:'<br>T: par de torsión (N·m). ρ: distancia desde el centro hasta el punto analizado. J: momento polar de inercia (πc⁴/2 en un eje macizo). G: módulo de rigidez, G = E/[2(1 + ν)]. L: longitud del eje o del tramo. φ: ángulo de giro, en radianes.'}),
+()=>mc('Torsión','Si se <b>duplica el diámetro</b> de un eje macizo y se mantiene el mismo par, el esfuerzo cortante máximo:',
+ [['Se reduce a la octava parte',1],['Se reduce a la mitad',0],['Se reduce a la cuarta parte',0],['No cambia',0]],
+ 'τ<sub>máx</sub> = Tc/J = 16T/(πd³): es inversamente proporcional al cubo del diámetro. Con el doble de diámetro, 2³ = 8 veces menos esfuerzo.'),
+()=>mc('Torsión','El ángulo de giro de un eje circular es <b>directamente proporcional</b> a:',
+ [['El par aplicado y la longitud del eje',1],['El módulo de rigidez G del material',0],['El momento polar de inercia J',0],['El diámetro del eje',0]],
+ 'φ = TL/(GJ): crece con T y con L, y disminuye con G y con J. Un eje más largo o más cargado gira más; uno más grueso o de material más rígido gira menos.'),
+()=>mc('Torsión','En un ensayo de torsión, un gis (material frágil) se rompe siguiendo una <b>hélice a 45°</b>, mientras que una barra de acero dúctil se corta en un <b>plano perpendicular a su eje</b>. ¿Por qué?',
+ [['El frágil falla por tensión, que es máxima en planos a 45°; el dúctil falla por cortante, que es máximo en el plano transversal',1],['El gis tiene mayor módulo de rigidez que el acero',0],['En el gis el esfuerzo cortante es mayor en el centro que en la superficie',0],['En el acero no hay esfuerzo cortante en el plano transversal',0]],
+ 'La torsión produce cortante puro: el cortante es máximo en los planos transversal y longitudinal, y la tensión es máxima a 45°. Los materiales frágiles resisten mal la tensión y los dúctiles fallan primero por cortante.'),
+()=>mc('Torsión e hiperestática','Un eje está <b>empotrado en ambos extremos</b> y se le aplica un par en un punto intermedio. ¿Qué condición de compatibilidad permite encontrar los pares de reacción en los empotramientos?',
+ [['La suma de los ángulos de giro de los dos tramos es cero, porque los extremos no pueden girar',1],['Los dos pares de reacción son siempre iguales',0],['El esfuerzo cortante es el mismo en ambos tramos',0],['El par aplicado se reparte solo según el diámetro, sin importar las longitudes',0]],
+ 'La estática da una sola ecuación (T<sub>A</sub> + T<sub>B</sub> = T) para dos incógnitas: es hiperestático de grado 1. La compatibilidad φ<sub>AC</sub> + φ<sub>CB</sub> = 0 completa el sistema; el tramo más corto o más rígido toma más par.')
+];
+const N=GEN.length;
+let Q=[],al={},hecho=false;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='rm-teoria-';
+
+function generar(){R=mk(h32('teoria|'+norm(al.nom)+'|'+norm(al.mat)));Q=GEN.map(g=>g());Q.forEach(q=>{if(q.tipo==='asig'){q.sel=Array(6).fill(null);q.st={p:null,c:null}}})}
+const curvaSVG=i=>`<svg class="cvs" id="s${i}" viewBox="0 0 560 330" role="group" aria-label="Diagrama esfuerzo-deformación con seis puntos numerados">
+<path d="M50 24V300H548" fill="none" stroke="var(--mut)" stroke-width="1.5"/><text x="26" y="34">σ</text><text x="536" y="322">ε</text>
+<path class="cvl" d="${CPATH}"/>`+CP.map(([x,y],k)=>`<g class="pt" data-k="${k}" tabindex="0" role="button" aria-label="Punto ${k+1}"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y+6}" text-anchor="middle">${k+1}</text></g>`).join('')+`</svg>`;
+const asHTML=(q,i)=>`<div class="cv" data-i="${i}">${q.curva?curvaSVG(i):''}<p class="cvh" id="h${i}" aria-live="polite"></p><div class="chips" id="c${i}">${q.orden.map(j=>`<button type="button" class="chip" data-j="${j}">${q.labels[j]}</button>`).join('')}</div><ol class="asig${q.filas?' fil':''}" id="l${i}"></ol></div>`;
+function asRender(i){const q=Q[i],st=q.st,L=q.labels,ord=q.ordenF||[0,1,2,3,4,5];
+ if(q.curva)$('#s'+i).querySelectorAll('.pt').forEach(g=>{const k=+g.dataset.k;g.classList.toggle('on',!hecho&&st.p===k);g.classList.toggle('set',q.sel[k]!==null);g.classList.toggle('ok',hecho&&q.sel[k]===k);g.classList.toggle('no',hecho&&q.sel[k]!==k)});
+ $('#c'+i).querySelectorAll('.chip').forEach(b=>{const j=+b.dataset.j;b.classList.toggle('on',!hecho&&st.c===j);b.classList.toggle('used',q.sel.includes(j));b.disabled=hecho});
+ const nom=k=>q.curva?`Punto ${k+1}`:`la expresión ${q.filas[k]}`;
+ $('#h'+i).innerHTML=hecho?'':st.p!==null?`Elegiste ${nom(st.p)}: ahora toca su nombre.`:st.c!==null?`Elegiste «${L[st.c]}»: ahora toca ${q.curva?'el punto en la gráfica':'la expresión'}.`:`Toca ${q.curva?'un punto de la gráfica':'una expresión'} o un nombre para empezar.`;
+ $('#l'+i).innerHTML=ord.map(k=>{const v=q.sel[k];return`<li class="tg${!hecho&&st.p===k?' on':''}${v!==null?' set':''}" data-k="${k}"${hecho?'':' tabindex="0" role="button"'}><span>${q.curva?`<b>Punto ${k+1}:</b> `:`<b class="ex">${q.filas[k]}</b> `}${v===null?'<span class="nota">sin asignar</span>':L[v]}${hecho?(v===k?' <b class="mk-si">✓</b>':` <b class="mk-no">✗</b> <span class="nota">(es: ${L[k]})</span>`):''}</span>${!hecho&&v!==null?`<button type="button" class="del" data-k="${k}">Quitar</button>`:''}</li>`}).join('');
+}
+function pintar(){
+ $('#qs').innerHTML=Q.map((q,i)=>`<article class="q" id="q${i}"><header><span class="n">${i+1}</span><span class="tema">${q.tema}</span></header><p>${q.txt}</p>${q.fig||''}`+
+  (q.tipo==='asig'?asHTML(q,i):q.opts.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}" aria-label="Opción ${j+1}"><span>${o}</span></label>`).join(''))+
+  `<div class="fb" hidden></div></article>`).join('');
+ Q.forEach((q,i)=>{if(q.tipo==='asig')asRender(i)});
+ $('#quien').textContent=`Alumno: ${al.nom} · Matrícula: ${al.mat}${al.gru?' · Grupo: '+al.gru:''}`;
+}
+function leer(){return Q.map((q,i)=>{if(q.tipo==='asig')return q.sel.some(v=>v!==null)?q.sel.slice():null;const r=document.querySelector(`input[name=r${i}]:checked`);return r?+r.value:null})}
+function progreso(){const n=leer().filter(x=>x!==null).length;$('#cuenta').textContent=`${n} de ${N} respondidas`;$('#pbar').style.width=(100*n/N)+'%';return n}
+
+function calificar(resp,fecha){
+ hecho=true;let sc=0;
+ Q.forEach((q,i)=>{const r=resp[i],card=$('#q'+i),fb=card.querySelector('.fb');fb.hidden=false;
+  if(q.tipo==='asig'){q.sel=Array.isArray(r)?r.slice():Array(6).fill(null);q.st={p:null,c:null};const n=q.sel.filter((v,k)=>v===k).length,p=n/6*q.w;sc+=p;card.classList.add(n===6?'bien':'mal');asRender(i);
+   fb.innerHTML=`<b class="t">${n} de 6 correctas: ${f(p,1)} de ${q.w} aciertos</b>${q.sol}`;return}
+  const ok=r!==null&&r===q.ok;if(ok)sc++;card.classList.add(ok?'bien':'mal');
+  if(r!==null){const x=document.querySelector(`input[name=r${i}][value="${r}"]`);if(x)x.checked=true}
+  card.querySelectorAll('input').forEach(x=>x.disabled=true);
+  fb.innerHTML=`<b class="t">${ok?'Correcta':'Incorrecta'}</b>Tu respuesta: ${r===null?'sin respuesta':q.opts[r]}<br>${ok?'':'Respuesta correcta: '+q.opts[q.ok]+'<br>'}${q.sol}`});
+ const u=Math.round(sc*2),pts=Math.round(300*sc/TOT)/100,cod=codigo(al.nom,al.mat,u);
+ $('#rPts').textContent=`${f(pts)} de 3 puntos`;$('#rAc').textContent=`${f(sc,1)} de ${TOT} aciertos`;
+ const filas=[['Nombre',al.nom],['Matrícula',al.mat],['Grupo',al.gru||'—'],['Entregada',fecha],['Código',cod]];
+ $('#rDat').innerHTML=filas.map(([k,v])=>`<dt>${k}</dt><dd${k==='Código'?' class="cod"':''}>${esc(v)}</dd>`).join('');
+ $('#bCop').onclick=async()=>{const t=`Resistencia de Materiales — fundamentos teóricos (puntos extra)\n${filas.map(x=>x.join(': ')).join('\n')}\nAciertos: ${f(sc,1)}/${TOT}\nPuntos: ${f(pts)} de 3`;try{await navigator.clipboard.writeText(t);$('#cOk').textContent='Resumen copiado.'}catch(e){$('#cOk').textContent='No se pudo copiar; toma una captura de pantalla.'}};
+ $('#bEnt').parentElement.hidden=true;$('.barra').hidden=true;
+ const res=$('#resultado');res.hidden=false;$('#prueba').before(res);res.scrollIntoView({behavior:'smooth'});
+ store.set(KEY+norm(al.mat),{nom:al.nom,mat:al.mat,gru:al.gru,resp,fecha});
+}
+
+$('#fIni').addEventListener('submit',e=>{e.preventDefault();
+ al={nom:$('#nom').value.trim().replace(/\s+/g,' '),mat:$('#mat').value.trim(),gru:$('#gru').value.trim()};
+ if(al.nom.split(' ').length<2||!al.mat){$('#eIni').textContent='Escribe tu nombre completo (nombre y apellido) y tu matrícula.';return}
+ $('#eIni').textContent='';const prev=store.get(KEY+norm(al.mat)),mismo=prev&&norm(prev.nom)===norm(al.nom);
+ if(mismo)al.gru=prev.gru||al.gru;
+ generar();pintar();$('#inicio').hidden=true;$('#prueba').hidden=false;
+ if(mismo){calificar(prev.resp,prev.fecha);return}
+ progreso();window.scrollTo({top:$('#prueba').offsetTop-10,behavior:'smooth'});
+});
+$('#qs').addEventListener('click',e=>{const box=e.target.closest('.cv');if(!box||hecho)return;const i=+box.dataset.i,q=Q[i],st=q.st;
+ const del=e.target.closest('.del'),ch=e.target.closest('.chip'),tg=del?null:e.target.closest('.pt,.tg');
+ if(del){q.sel[+del.dataset.k]=null;st.p=st.c=null}
+ if(tg){const k=+tg.dataset.k;st.p=(st.p===k&&st.c===null)?null:k}
+ if(ch){const j=+ch.dataset.j;st.c=(st.c===j&&st.p===null)?null:j}
+ if(st.p!==null&&st.c!==null){q.sel=q.sel.map(v=>v===st.c?null:v);q.sel[st.p]=st.c;st.p=st.c=null}
+ asRender(i);progreso();
+ if(e.detail===0&&tg){const again=box.querySelector(`${tg.matches('.pt')?'.pt':'.tg'}[data-k="${tg.dataset.k}"]`);if(again)again.focus()}});
+$('#qs').addEventListener('keydown',e=>{if(!e.target.closest||e.target.closest('.del'))return;const tg=e.target.closest('.pt,.tg');if(tg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tg.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('#qs').addEventListener('change',()=>{if(!hecho)progreso()});
+const modal=$('#modal');
+$('#bEnt').addEventListener('click',()=>{const n=progreso(),f2=N-n;
+ const falta=Q.filter(q=>q.tipo==='asig').reduce((a,q)=>a+(q.sel.some(v=>v!==null)?q.sel.filter(v=>v===null).length:0),0);
+ $('#mTx').textContent=(f2?`Tienes ${f2} reactivo${f2>1?'s':''} sin responder. `:'Respondiste todos los reactivos. ')+(falta?`En los reactivos de relacionar te faltan ${falta} elemento${falta>1?'s':''} por asignar. `:'')+'Después de entregar ya no podrás cambiar nada.';
+ modal.hidden=false;$('#mNo').focus()});
+$('#mNo').addEventListener('click',()=>{modal.hidden=true});
+$('#mSi').addEventListener('click',()=>{modal.hidden=true;calificar(leer(),new Date().toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'}))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)modal.hidden=true});
+$('#bVer').addEventListener('click',()=>{const t=$('#vAc').value.replace(',','.').trim(),x=t===''?NaN:Number(t),u=Math.round(x*2);
+ if(!$('#vNom').value.trim()||!$('#vMat').value.trim()||!(u>=0&&u<=2*TOT)||Math.abs(x*2-u)>1e-9){$('#vRes').textContent='Completa nombre, matrícula y aciertos (0 a '+TOT+', en múltiplos de 0.5).';return}
+ $('#vRes').textContent=codigo($('#vNom').value.replace(/\s+/g,' ').trim(),$('#vMat').value,u)});
+}
+</script>
+</body></html>
